@@ -1,0 +1,9 @@
+#!/bin/sh
+# Opens ASCII Studio from the folder this app sits in.
+DIR="$(cd "$(dirname "$0")/../../.." && pwd)"
+export PATH="/opt/homebrew/bin:/usr/local/bin:/Library/Frameworks/Python.framework/Versions/Current/bin:$PATH"
+cd "$DIR" || exit 1
+for py in python3 /usr/local/bin/python3 /opt/homebrew/bin/python3 /usr/bin/python3; do
+  if "$py" -c "import tkinter, numpy, PIL" >/dev/null 2>&1; then exec "$py" studio.py; fi
+done
+osascript -e 'display alert "ASCII Studio" message "Needs Python 3 with tkinter, numpy and Pillow.\nRun: pip3 install -r requirements.txt"'

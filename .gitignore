@@ -1,0 +1,12 @@
+# Your music and artwork stay on your machine (copyrighted, and large)
+songs/*
+!songs/.gitkeep
+covers/*
+!covers/.gitkeep
+tracks.json
+
+# Generated
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
